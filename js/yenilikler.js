@@ -9,6 +9,16 @@
 
 export const YENILIKLER = [
     {
+        surum: '1.7.3',
+        yeni: {
+            tr: ["Klasör penceresinde kartlar sürüklenebiliyor: sırala, alt klasöre bırak ya da pencerenin dışına bırakıp klasörden çıkar", "Klasör penceresindeki alt klasörler de sürüklenebiliyor: kenarına bırakınca sıralanır, ortasına bırakınca içine girer, pencerenin dışına bırakınca Ana Sayfa klasörü olur"],
+            en: ["Tiles can be dragged in the folder window: reorder, drop onto a sub-folder, or drop outside the window to take them out of the folder", "Sub-folders in the folder window can be dragged too: drop on an edge to reorder, in the middle to put inside, outside the window to make it a Home page folder"],
+            ru: ["Плитки в окне папки можно перетаскивать: менять порядок, бросать во вложенную папку или вынести за окно, чтобы убрать из папки", "Вложенные папки в окне папки тоже перетаскиваются: на край — порядок, в центр — внутрь, за окно — папка на главной"],
+            pt_BR: ["Os blocos podem ser arrastados na janela da pasta: reordenar, soltar numa subpasta ou soltar fora da janela para tirá-los da pasta", "Subpastas na janela da pasta também podem ser arrastadas: na borda para reordenar, no meio para colocar dentro, fora da janela para virar pasta do Início"],
+            es: ["Los mosaicos se pueden arrastrar en la ventana de carpeta: reordenar, soltar en una subcarpeta o soltar fuera de la ventana para sacarlos de la carpeta", "Las subcarpetas en la ventana de carpeta también se arrastran: en el borde para reordenar, en el centro para meterla dentro, fuera de la ventana para convertirla en carpeta de Inicio"],
+        },
+    },
+    {
         surum: '1.7.2',
         yeni: {
             tr: ["Klasör penceresinde Genişlet düğmesi: kalabalık klasör aşağı uzamak yerine geniş açılır (liste görünümünde sütunlara dağılır); seçim hatırlanır", "Grup menüsünde \"Ana Sayfa'ya taşı\": bir grup tek tıkla Ana Sayfa klasörü olur", "Taşı penceresinde \"Ana Sayfa'ya klasör olarak\" seçeneği; Ana Sayfa klasörü yine \"Üst düzey grup olarak\" ile gruba döner"],

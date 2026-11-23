@@ -857,12 +857,11 @@ export async function kabaCiz(kap, grupId) {
     const ikonlar = klasorler.length ? await ikonlariAl() : {};
     const gorunumler = klasorler.length ? await gorunumleriAl() : {};
     kap.textContent = '';
-    for (const k of klasorler) kap.appendChild(klasorKartiOlustur(k, ikonlar[k.id], gorunumler[k.id] || {}));
-    for (const k of kartlar) {
-        const a = kartOlustur(k);
-        a.draggable = false;                 // pencerede siralama yok
-        kap.appendChild(a);
+    for (const k of klasorler) {
+        kap.appendChild(klasorKartiOlustur(k, ikonlar[k.id], gorunumler[k.id] || {}));
     }
+    // 1.7.2: pencerede kart surukleme (siralama, alt klasore, disari = ust klasore)
+    for (const k of kartlar) kap.appendChild(kartOlustur(k));
     gorselleriGozle(kap.querySelectorAll('.kart[data-anahtar]'), false);
     renkleriUygula(kartlar, kap);
     notlariUygula(kartlar, kap);

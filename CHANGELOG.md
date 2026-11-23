@@ -3,6 +3,19 @@
 Sürüm numaraları [Semantic Versioning](https://semver.org/lang/tr/)
 kurallarına uyar.
 
+## [1.7.3] — 2026-11-23
+
+### Eklendi
+- Klasör penceresinde **kart sürükleme**: pencere içinde sıralama, alt
+  klasör kutusuna bırakınca içine taşıma, pencerenin dışına (perdeye)
+  bırakınca kartı üst klasöre (çoğunlukla Ana Sayfa) çıkarma. Dışarı
+  çıkarken pencere solar, kenarı turuncu kesik çizgi olur.
+  `kartsurukle.js` ana ızgara ve pencere için ortak (`pencereKap`).
+  Pencerede yaylı klasör açma yok.
+- Klasör penceresinde **alt klasör sürükleme** (`klasorsurukle.js` ortak):
+  kenara bırakınca sıralama, ortaya bırakınca içine taşıma, pencerenin
+  dışına bırakınca üst klasöre; üst klasör kökse Ana Sayfa klasörü olur.
+
 ## [1.7.2] — 2026-11-17
 
 ### Eklendi

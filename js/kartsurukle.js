@@ -32,6 +32,14 @@ let hedefGrupId = null;        // grup sekmesi uzerindeysek
 let klasorHedefId = null;      // klasor kutusu / yol seridi uzerindeysek (1.5.0)
 let kaynakUzerinde = false;    // imlec kendi yerinin uzerinde mi (vazgecme)
 
+// KLASOR PENCERESI (1.7.2): surukleme pencerede baslayabilir. O zaman kap
+// #kfpKabi, "aktif grup" pencerede acik klasor; pencerenin DISINA birakmak
+// karti ust klasore (cogunlukla Ana Sayfa) cikarir.
+let pencereKap = null;         // surukleme penceredeyse #kfpKabi
+const kapAl = () => pencereKap || document.getElementById('kartKabi');
+const grupAl = aktifGrup => pencereKap ? pencereKap.dataset.grupId : aktifGrup();
+const pencereDisinda = el => !!(pencereKap && !el?.closest?.('.klasorPencereIc'));
+
 const GHOST_OFSET = { x: 0, y: 0 };
 
 // YAYLI KLASOR (1.5.5; 1.5.6 itibariyla kalici): kart suruklenirken bir klasor kutusu,
@@ -99,6 +107,7 @@ export function kartSuruklemeKur({ aktifGrup, yenile, bildir }) {
     const kap = document.getElementById('kartKabi');
     const serit = document.getElementById('grupSeridi');
     if (!kap) return;
+    const kfp = document.getElementById('kfpKabi');
 
     yayliAcar = async id => {
         if (!surukKart || id === aktifGrup()) return;
@@ -115,10 +124,11 @@ export function kartSuruklemeKur({ aktifGrup, yenile, bildir }) {
         isaretiTemizle();
     };
 
-    kap.addEventListener('dragstart', e => {
+    const basla = e => {
         const kart = e.target.closest('.kart:not(.ekleKart)');
         if (!kart) return;
 
+        pencereKap = e.currentTarget === kfp ? kfp : null;
         islendi = false;
         surukKart = kart;
         surukHedefi = null;
@@ -138,17 +148,21 @@ export function kartSuruklemeKur({ aktifGrup, yenile, bildir }) {
         e.dataTransfer.setData('text/plain', kart.dataset.kartId);
 
         hayaletOlustur(kart, e);
-    });
+    };
+    kap.addEventListener('dragstart', basla);
+    kfp?.addEventListener('dragstart', basla);
 
     // HEM drop HEM dragend dinleniyor.
     // `drop` hedefte, `dragend` kaynakta tetikleniyor ve tarayiciya gore
     // sirasi degisebiliyor; biri kacarsa digeri isi yapiyor. `islendi`
     // bayragi ikisinin birden calismasini engelliyor.
-    kap.addEventListener('drop', async e => {
+    const kabaBirak = async e => {
         e.preventDefault();
         e.stopPropagation();
         await birak({ aktifGrup, yenile, bildir }, { x: e.clientX, y: e.clientY }, true);
-    });
+    };
+    kap.addEventListener('drop', kabaBirak);
+    kfp?.addEventListener('drop', kabaBirak);
 
     document.getElementById('grupSeridi')?.addEventListener('drop', async e => {
         e.preventDefault();
@@ -178,6 +192,9 @@ export function kartSuruklemeKur({ aktifGrup, yenile, bildir }) {
 
     // Kap uzerinde surukleme: drop'un tetiklenebilmesi icin gerekli
     kap.addEventListener('dragover', e => {
+        if (surukKart) e.preventDefault();
+    });
+    kfp?.addEventListener('dragover', e => {
         if (surukKart) e.preventDefault();
     });
 
@@ -211,6 +228,11 @@ export function kartSuruklemeKur({ aktifGrup, yenile, bildir }) {
     // (kart alani kisa ya da klasor bossa kabin disina dusuluyor).
     document.addEventListener('drop', async e => {
         e.preventDefault();
+        // Pencereden disari (perde ya da sayfa): ust klasore
+        if (pencereKap && klasorHedefId) {
+            await birak({ aktifGrup, yenile, bildir }, { x: e.clientX, y: e.clientY });
+            return;
+        }
         if (tutucudaMi() && bosYerMi(e.target)) {
             await birak({ aktifGrup, yenile, bildir }, { x: e.clientX, y: e.clientY }, true);
         }
@@ -250,9 +272,13 @@ async function birak({ aktifGrup, yenile, bildir }, konum = null, kabaBirakildi 
     temizle();
     if (!kart) return;
 
+    const pencere = pencereKap;
+    const grupId = grupAl(aktifGrup);
+    const kap = kapAl();
+    pencereKap = null;
     try {
-        // 1) Baska gruba tasima
-        if (grupHedefi && grupHedefi !== aktifGrup()) {
+        // 1) Baska gruba tasima (pencerede: alt klasore ya da disari = ust klasore)
+        if (grupHedefi && grupHedefi !== grupId) {
             await chrome.bookmarks.move(kart.dataset.kartId, { parentId: grupHedefi });
             await yenile();
             bildir(c('kartTasindi'));
@@ -268,7 +294,6 @@ async function birak({ aktifGrup, yenile, bildir }, konum = null, kabaBirakildi 
         }
 
         // 2) Ayni klasorde siralama
-        const kap = document.getElementById('kartKabi');
         const eskiIndex = [...kap.querySelectorAll(':scope > .kart:not(.ekleKart)')].indexOf(kart);
 
         // DOM'a SIMDI yerlestiriyoruz (surukleme boyunca hicbir sey oynamadi)
@@ -293,7 +318,6 @@ async function birak({ aktifGrup, yenile, bildir }, konum = null, kabaBirakildi 
         // bazen sonrasina gore davraniyor ve kart bir eksik/fazla yere
         // dusuyordu. Tahmin yerine DOGRULUYORUZ: tasi, gercek sonucu oku,
         // tutmadiysa bir kez duzelt.
-        const grupId = aktifGrup();
         const kartId = kart.dataset.kartId;
 
         // KART SIRASI -> YER IMI SIRASI. Klasorde alt klasorler de varsa
@@ -311,6 +335,8 @@ async function birak({ aktifGrup, yenile, bildir }, konum = null, kabaBirakildi 
                 index: Math.max(0, duzeltme)
             });
         }
+        // Pencerede sira degisti: ana sayfadaki klasor mozaigi de tazelensin
+        if (pencere) await yenile();
     } catch (e) {
         console.log('[WSD] surukleme uygulanamadi:', e);
         await yenile();
@@ -326,6 +352,18 @@ function hedefiTazele(x, y) {
 
     const altindaki = document.elementFromPoint(x, y);
 
+    // PENCERENIN DISI (1.7.2): kart ust klasore cikar
+    const disari = pencereDisinda(altindaki) && pencereKap.dataset.ustId;
+    document.getElementById('klasorPencere')?.classList.toggle('kfpDisariHedef', !!disari);
+    if (disari) {
+        klasorHedefId = pencereKap.dataset.ustId;
+        surukHedefi = null;
+        kaynakUzerinde = false;
+        isaretiTemizle();
+        hayaletiHedefteIsaretle(true);
+        return;
+    }
+
     // KLASOR KUTUSU ya da YOL SERIDI: kart o klasore tasinacak
     const klasor = altindaki && altindaki.closest
         ? altindaki.closest('[data-birak-klasor]')
@@ -339,7 +377,8 @@ function hedefiTazele(x, y) {
         hayaletiHedefteIsaretle(true);
         surukHedefi = null;
         kaynakUzerinde = false;
-        yayliKur(klasor.dataset.birakKlasor, klasor);
+        // Pencerede yayli acma yok: ana sayfayi degistirirdi
+        if (!pencereKap) yayliKur(klasor.dataset.birakKlasor, klasor);
         return;
     }
     yayliIptal();
@@ -378,8 +417,9 @@ function hedefiTazele(x, y) {
     // Dogrusu SURUKLEME YONU: hedef, kaynagin SAGINDAysa ardina; SOLUNDAysa
     // onune geciyor. Boylece "ustune biraktigin kartin yerine gecersin"
     // hissi olusuyor ve sonuc HER ZAMAN degisiyor.
-    const kap = document.getElementById('kartKabi');
+    const kap = kapAl();
     const sira = [...kap.querySelectorAll(':scope > .kart:not(.ekleKart)')];
+    if (!sira.includes(ustKart)) { surukHedefi = null; isaretiTemizle(); return; }
     const sonrasina = sira.indexOf(ustKart) > sira.indexOf(surukKart);
 
     surukHedefi = { kart: ustKart, sonrasina };
@@ -421,7 +461,8 @@ function konumdanHedef(x, y, kaynak) {
         : null;
     if (!hedef || hedef === kaynak || hedef.closest('.izgaraBolum')) return null;
 
-    const kap = document.getElementById('kartKabi');
+    const kap = kapAl();
+    if (hedef.parentNode !== kap) return null;
     const sira = [...kap.querySelectorAll(':scope > .kart:not(.ekleKart)')];
     return { kart: hedef, sonrasina: sira.indexOf(hedef) > sira.indexOf(kaynak) };
 }
@@ -505,6 +546,7 @@ function temizle() {
     hayalet = null;
     isaretiTemizle();
     sekmeIsaretiniTemizle();
+    document.getElementById('klasorPencere')?.classList.remove('kfpDisariHedef');
 
     surukKart = null;
     surukHedefi = null;

@@ -63,7 +63,14 @@ async function ciz() {
     const id = yigin[yigin.length - 1];
     await gorunumuUygula();
     let baslik = '';
-    try { baslik = (await chrome.bookmarks.get(id))[0].title || ''; } catch (e) { /* silinmis */ }
+    // Surukleme (kartsurukle.js) hangi klasorde oldugunu ve "disari" birakinca
+    // nereye gidecegini buradan okur (1.7.2)
+    el('kfpKabi').dataset.grupId = id;
+    try {
+        const [d] = await chrome.bookmarks.get(id);
+        baslik = d.title || '';
+        el('kfpKabi').dataset.ustId = d.parentId || '';
+    } catch (e) { /* silinmis */ }
     el('kfpBaslik').textContent = baslik || '—';
     el('kfpGeri').hidden = yigin.length < 2;
     const { kabaCiz } = await import('./cizim.js');

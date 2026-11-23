@@ -4209,6 +4209,14 @@ body.kartlarDikeyOrta #kartAlani > * { flex: 0 0 auto; }
 .klasorPencereIc.kfpGenis { width: min(1180px, 96vw); max-height: 92vh; }
 #kfpGenis .kfpDaralt, .kfpGenis #kfpGenis .kfpGenislet { display: none; }
 .kfpGenis #kfpGenis .kfpDaralt { display: block; }
+/* Pencerede surukleme (1.7.2): kart pencerenin disina tasininca pencere
+   solar, kenari turuncu kesik cizgi - birakinca kart ust klasore cikar */
+#klasorPencere.kfpDisariHedef .klasorPencereIc {
+    opacity: .5;
+    outline: 2px dashed rgba(255, 160, 71, .8);
+    outline-offset: 6px;
+    transition: opacity .15s ease;
+}
 /* Genis + liste: satirlar sutunlara dagilir */
 .kfpGenis .kfpIzgara.kfpListe { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); column-gap: 8px; }
 /* Izgara / liste dugmeleri (1.7.0) */
