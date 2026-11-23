@@ -149,7 +149,9 @@ stored as bookmarks and are included in backups.
 Search across your workspaces, pin the ones you use most, sync a
 workspace with the current window in one click, or add the page you
 are on from the right-click menu. When a workspace opens, only the
-first tab loads; the others load when you click them.
+first tab loads; the others load when you click them. Moving to
+another computer? Export the workspaces you choose to a small file and
+import them there — your groups and settings stay untouched.
 
 WHAT IT DOES
 
@@ -318,6 +320,9 @@ yedeğe dahildir.
 bir çalışma alanını tek tıkla bu pencereyle eşitleyin ya da
 bulunduğunuz sayfayı sağ tık menüsünden ekleyin. Çalışma alanı
 açılınca yalnızca ilk sekme yüklenir; diğerleri tıklayınca yüklenir.
+İşten eve mi geçiyorsunuz? Seçtiğiniz çalışma alanlarını küçük bir
+dosyaya aktarın, diğer bilgisayarda içe aktarın — gruplarınız ve
+ayarlarınız olduğu gibi kalır.
 
 NELER YAPAR
 
@@ -489,6 +494,9 @@ FVD Speed Dial? Короткая инструкция перенесёт и из
 синхронизируйте область с текущим окном одним щелчком или добавляйте
 открытую страницу через контекстное меню. При открытии области
 загружается только первая вкладка, остальные — по щелчку.
+Переходите на другой компьютер? Экспортируйте выбранные рабочие
+области в небольшой файл и импортируйте их там — группы и настройки
+останутся как были.
 
 ВОЗМОЖНОСТИ
 
@@ -666,6 +674,9 @@ Pesquise nos espaços de trabalho, fixe no topo os que você mais usa,
 sincronize um espaço com a janela atual em um clique ou adicione a
 página atual pelo menu do botão direito. Ao abrir um espaço, só a
 primeira aba carrega; as outras carregam quando você clica nelas.
+Vai trocar de computador? Exporte os espaços escolhidos para um
+arquivo pequeno e importe-os no outro — seus grupos e configurações
+continuam iguais.
 
 O QUE ELE FAZ
 
@@ -847,6 +858,9 @@ Busca en tus espacios de trabajo, fija arriba los que más usas,
 sincroniza un espacio con la ventana actual en un clic o añade la
 página en la que estás desde el menú contextual. Al abrir un espacio
 solo se carga la primera pestaña; las demás, cuando haces clic.
+¿Cambias de ordenador? Exporta los espacios que elijas a un archivo
+pequeño e impórtalos en el otro: tus grupos y tu configuración no
+cambian.
 
 QUÉ HACE
 
@@ -1032,6 +1046,9 @@ OneDrive чи Google Drive, — і WSD сам записуватиме туди 
 синхронізуйте простір із поточним вікном одним клацанням або
 додавайте відкриту сторінку через контекстне меню. Під час відкриття
 простору завантажується лише перша вкладка, решта — після клацання.
+Переходите на інший комп’ютер? Експортуйте вибрані робочі простори
+в невеликий файл та імпортуйте їх там — групи й налаштування
+залишаться як були.
 
 ЩО ВІН ВМІЄ
 
@@ -1192,6 +1209,12 @@ Ekran görüntüsü için öneri sırası:
 3. Kart düzenleme penceresi
 4. Arama sonuçları
 5. Yinelenen kartlar ya da çöp kutusu
+
+### 1.7.4 ile yapılacaklar (mağaza paneli)
+
+- Uzun açıklama (EN, TR, RU, PT, ES, UK): çalışma alanları bölümünün sonuna
+  "başka bilgisayara taşı" cümlesi eklendi (dışa/içe aktar). İsteğe bağlı;
+  panelde açıklamayı güncellerken yapıştırılır.
 
 ### 1.7.1 ile yapılacaklar (mağaza paneli)
 

@@ -2548,5 +2548,29 @@
   },
   "anaKlasorAdiZatenVar": {
     "message": "Ana Sayfa'da \"$1\" adında bir klasör zaten var. Başka bir ad deneyin."
+  },
+  "alanDisaAktar": {
+    "message": "Dışa Aktar"
+  },
+  "alanDisaAktarBaslik": {
+    "message": "Çalışma alanlarını dışa aktar"
+  },
+  "alanDisaAktarMetin": {
+    "message": "Dosyaya yazılacak çalışma alanlarını seçin. Gruplar ve ayarlar dosyaya girmez."
+  },
+  "alanDisaAktarildi": {
+    "message": "$1 çalışma alanı dışa aktarıldı"
+  },
+  "alanIceAktarBaslik": {
+    "message": "Çalışma alanlarını içe aktar"
+  },
+  "alanIceAktarMetin": {
+    "message": "Eklenecek çalışma alanlarını seçin. Mevcut çalışma alanların, grupların ve ayarların değişmez; aynı adlı olan \"(2)\" ile eklenir."
+  },
+  "alanIceAktarildi": {
+    "message": "$1 çalışma alanı eklendi"
+  },
+  "alanDosyadaYok": {
+    "message": "Bu dosyada çalışma alanı yok"
   }
 }

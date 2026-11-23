@@ -442,12 +442,90 @@ async function alaniSil(alan) {
 
 /* ---------- Ekran ---------- */
 
+/* ---------- Disa / ice aktar (1.7.4) ----------
+ * Secilen calisma alanlari kucuk bir dosyaya; dosyadan yalniz secilenler
+ * eklenir. Gruplar, ayarlar ve diger calisma alanlari degismez. Ice
+ * aktarma tam WSD yedeginin "calismaAlanlari" bolumunu de okur.
+ */
+const DOSYA_TURU = 'wsd-calisma-alanlari';
+
+async function disaAktar() {
+    const alanlar = await alanlariAl();
+    if (!alanlar.length) return bildir(c('alanYok'));
+    const sonuc = await listeSor({
+        baslik: c('alanDisaAktarBaslik'),
+        metin: c('alanDisaAktarMetin'),
+        deger: null,
+        evet: c('alanDisaAktar'),
+        satirlar: alanlar.map(a => ({ baslik: a.ad, alt: c('nSekme', a.sekmeler.length), secili: alanlar.length === 1 }))
+    });
+    if (!sonuc || !sonuc.secili.length) return;
+    const tumu = await alanlariDisaVer();          // alanlariAl ile ayni sira
+    const secilen = sonuc.secili.map(i => tumu[i]).filter(Boolean);
+    const veri = {
+        tur: DOSYA_TURU,
+        surum: 1,
+        uygulama: chrome.runtime.getManifest().version,
+        tarih: new Date().toISOString(),
+        alanlar: secilen
+    };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(veri, null, 2)], { type: 'application/json' }));
+    // Dosya adi ASCII: bazi sistemler "İş" gibi adlari "download" yapiyor.
+    // Latin harfler sadelesir; geriye ASCII disi kalirsa tarih kullanilir.
+    const sade = secilen.length === 1 ? secilen[0].ad
+        .replace(/ı/g, 'i').replace(/İ/g, 'I').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^A-Za-z0-9 _-]+/g, ' ').replace(/\s+/g, '-').replace(/^-|-$/g, '').slice(0, 50) : '';
+    const ad = sade || new Date().toISOString().slice(0, 10);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `wsd-calisma-alani-${ad}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+    bildir(c('alanDisaAktarildi', secilen.length));
+}
+
+function iceAktar() {
+    const g = document.createElement('input');
+    g.type = 'file';
+    g.accept = '.json,application/json';
+    g.addEventListener('change', async () => {
+        const dosya = g.files?.[0];
+        if (!dosya) return;
+        let liste = null;
+        try {
+            const v = JSON.parse((await dosya.text()).replace(/^﻿/, ''));
+            liste = v?.tur === DOSYA_TURU ? v.alanlar
+                : Array.isArray(v?.wsd?.calismaAlanlari) ? v.wsd.calismaAlanlari   // tam WSD yedegi
+                : Array.isArray(v?.calismaAlanlari) ? v.calismaAlanlari
+                : null;
+        } catch (e) { return bildir(c('dosyaOkunamadi')); }
+        liste = (Array.isArray(liste) ? liste : []).filter(a => a && Array.isArray(a.sekmeler));
+        if (!liste.length) return bildir(c('alanDosyadaYok'));
+
+        const sonuc = await listeSor({
+            baslik: c('alanIceAktarBaslik'),
+            metin: c('alanIceAktarMetin'),
+            deger: null,
+            evet: c('ekle'),
+            satirlar: liste.map(a => ({ baslik: String(a.ad || c('calismaAlanlari')), alt: c('nSekme', a.sekmeler.length) }))
+        });
+        if (!sonuc || !sonuc.secili.length) return;
+        tazelemeyiBastir(3000);
+        const n = await alanlariIceAl(sonuc.secili.map(i => liste[i]).filter(Boolean), false);
+        await ciz();
+        bildir(c('alanIceAktarildi', n));
+    });
+    g.click();
+}
+
 export function calismaAlanlariniKur() {
     el('alanBtn')?.addEventListener('click', () => {
         if (document.body.classList.contains('alanAcik')) return kapat();
         ac();
     });
     el('alanKaydet')?.addEventListener('click', yeniAlan);
+    el('alanDisaAktar')?.addEventListener('click', disaAktar);
+    el('alanIceAktar')?.addEventListener('click', iceAktar);
     el('alanKapat')?.addEventListener('click', kapat);
     el('alanAra')?.addEventListener('input', araUygula);
     // Arac cubugu simgesinin menusunden gelindiyse kaydetmeyi hemen ac

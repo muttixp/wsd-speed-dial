@@ -2548,5 +2548,29 @@
   },
   "anaKlasorAdiZatenVar": {
     "message": "The Home page already has a folder named \"$1\". Try another name."
+  },
+  "alanDisaAktar": {
+    "message": "Export"
+  },
+  "alanDisaAktarBaslik": {
+    "message": "Export workspaces"
+  },
+  "alanDisaAktarMetin": {
+    "message": "Choose the workspaces to save to a file. Groups and settings are not included."
+  },
+  "alanDisaAktarildi": {
+    "message": "$1 workspace(s) exported"
+  },
+  "alanIceAktarBaslik": {
+    "message": "Import workspaces"
+  },
+  "alanIceAktarMetin": {
+    "message": "Choose the workspaces to add. Your existing workspaces, groups and settings stay as they are; a workspace with the same name is added as \"(2)\"."
+  },
+  "alanIceAktarildi": {
+    "message": "$1 workspace(s) added"
+  },
+  "alanDosyadaYok": {
+    "message": "This file has no workspaces"
   }
 }

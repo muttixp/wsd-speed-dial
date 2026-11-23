@@ -2548,5 +2548,29 @@
   },
   "anaKlasorAdiZatenVar": {
     "message": "主页上已有名为“$1”的文件夹。请换一个名称。"
+  },
+  "alanDisaAktar": {
+    "message": "导出"
+  },
+  "alanDisaAktarBaslik": {
+    "message": "导出工作区"
+  },
+  "alanDisaAktarMetin": {
+    "message": "选择要保存到文件的工作区。分组和设置不会包含在内。"
+  },
+  "alanDisaAktarildi": {
+    "message": "已导出 $1 个工作区"
+  },
+  "alanIceAktarBaslik": {
+    "message": "导入工作区"
+  },
+  "alanIceAktarMetin": {
+    "message": "选择要添加的工作区。现有工作区、分组和设置保持不变；同名工作区将以“(2)”添加。"
+  },
+  "alanIceAktarildi": {
+    "message": "已添加 $1 个工作区"
+  },
+  "alanDosyadaYok": {
+    "message": "此文件中没有工作区"
   }
 }

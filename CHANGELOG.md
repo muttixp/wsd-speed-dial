@@ -3,6 +3,18 @@
 Sürüm numaraları [Semantic Versioning](https://semver.org/lang/tr/)
 kurallarına uyar.
 
+## [1.7.4] — 2026-11-23
+
+### Eklendi
+- Çalışma alanları şeridinde **İçe Aktar / Dışa Aktar**. Dışa aktar:
+  çalışma alanları listesinden seçilenler `wsd-calisma-alani-<ad>.json`
+  dosyasına (tür `wsd-calisma-alanlari`; sekmeler, etiket, not, renk,
+  simge adresi). İçe aktar: bu dosya ya da tam WSD yedeği
+  (`wsd.calismaAlanlari`); seçilenler `alanlariIceAl(…, false)` ile eklenir,
+  aynı ad "(2)". Gruplar, ayarlar, mevcut çalışma alanları değişmez.
+  Dosya adı ASCII (Unicode ad bazı sistemlerde "download" oluyordu); Latin
+  dışı adlarda tarih.
+
 ## [1.7.3] — 2026-11-23
 
 ### Eklendi

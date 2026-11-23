@@ -2548,5 +2548,29 @@
   },
   "anaKlasorAdiZatenVar": {
     "message": "O Início já tem uma pasta chamada \"$1\". Tente outro nome."
+  },
+  "alanDisaAktar": {
+    "message": "Exportar"
+  },
+  "alanDisaAktarBaslik": {
+    "message": "Exportar espaços de trabalho"
+  },
+  "alanDisaAktarMetin": {
+    "message": "Escolha os espaços de trabalho que serão salvos em um arquivo. Grupos e configurações não são incluídos."
+  },
+  "alanDisaAktarildi": {
+    "message": "$1 espaço(s) de trabalho exportado(s)"
+  },
+  "alanIceAktarBaslik": {
+    "message": "Importar espaços de trabalho"
+  },
+  "alanIceAktarMetin": {
+    "message": "Escolha os espaços de trabalho a adicionar. Seus espaços, grupos e configurações não mudam; um com o mesmo nome é adicionado como \"(2)\"."
+  },
+  "alanIceAktarildi": {
+    "message": "$1 espaço(s) de trabalho adicionado(s)"
+  },
+  "alanDosyadaYok": {
+    "message": "Este arquivo não tem espaços de trabalho"
   }
 }

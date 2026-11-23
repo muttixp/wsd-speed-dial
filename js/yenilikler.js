@@ -9,6 +9,16 @@
 
 export const YENILIKLER = [
     {
+        surum: '1.7.4',
+        yeni: {
+            tr: ["Çalışma alanlarında İçe Aktar / Dışa Aktar: seçtiğin çalışma alanlarını küçük bir dosyayla başka bilgisayara taşı; gruplar, ayarlar ve diğer çalışma alanları değişmez", "İçe aktarma tam WSD yedeğindeki çalışma alanlarını da okur; yalnız seçtiklerin eklenir"],
+            en: ["Workspaces Import / Export: move the workspaces you choose to another computer with a small file; groups, settings and other workspaces stay as they are", "Import also reads the workspaces in a full WSD backup; only the ones you choose are added"],
+            ru: ["Импорт / экспорт рабочих областей: перенесите выбранные области на другой компьютер небольшим файлом; группы, настройки и другие области не меняются", "Импорт читает и рабочие области из полной резервной копии WSD; добавляются только выбранные"],
+            pt_BR: ["Importar / Exportar espaços de trabalho: leve os espaços escolhidos para outro computador com um arquivo pequeno; grupos, configurações e outros espaços não mudam", "A importação também lê os espaços de um backup completo do WSD; só os escolhidos são adicionados"],
+            es: ["Importar / Exportar espacios de trabajo: lleva los espacios elegidos a otro ordenador con un archivo pequeño; grupos, configuración y otros espacios no cambian", "La importación también lee los espacios de una copia completa de WSD; solo se añaden los elegidos"],
+        },
+    },
+    {
         surum: '1.7.3',
         yeni: {
             tr: ["Klasör penceresinde kartlar sürüklenebiliyor: sırala, alt klasöre bırak ya da pencerenin dışına bırakıp klasörden çıkar", "Klasör penceresindeki alt klasörler de sürüklenebiliyor: kenarına bırakınca sıralanır, ortasına bırakınca içine girer, pencerenin dışına bırakınca Ana Sayfa klasörü olur"],
