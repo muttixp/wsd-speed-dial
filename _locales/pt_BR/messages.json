@@ -29,9 +29,6 @@
   "aktifGrupRengi": {
     "message": "Cor do grupo ativo"
   },
-  "aktifGrupSaydamligi": {
-    "message": "Opacidade do grupo ativo"
-  },
   "anaSayfaGrubunuGoster": {
     "message": "Grupo Início"
   },
@@ -257,9 +254,6 @@
   "resmiIndir": {
     "message": "Baixar imagem"
   },
-  "sekmeZeminSaydamligi": {
-    "message": "Opacidade do fundo"
-  },
   "sil": {
     "message": "Excluir"
   },
@@ -268,9 +262,6 @@
   },
   "siralamakIcinTutamactanSurukleyin": {
     "message": "Arraste pela alça para reordenar."
-  },
-  "sonGrubuHatirla": {
-    "message": "Lembrar último grupo"
   },
   "sonaKaydir": {
     "message": "Rolar para o fim"
@@ -307,9 +298,6 @@
   },
   "yedekYukleniyor": {
     "message": "Carregando backup"
-  },
-  "yedektenYukle": {
-    "message": "Restaurar backup"
   },
   "yeniGrup": {
     "message": "Novo grupo"
@@ -1148,9 +1136,6 @@
   "yedekTanindi": {
     "message": "✓ Reconhecido: $1 · $2 grupos · $3 blocos"
   },
-  "htmlDosyasindanIctar": {
-    "message": "Importar de arquivo HTML"
-  },
   "yerImleriniIceAktar": {
     "message": "Importar favoritos"
   },
@@ -1290,19 +1275,13 @@
     "message": "$1 grupos novos"
   },
   "yaziVePanel": {
-    "message": "Texto e painel"
+    "message": "Texto e efeitos"
   },
   "davranis": {
     "message": "Comportamento"
   },
-  "boyutVeYerlesim": {
-    "message": "Tamanho e layout"
-  },
   "renkVeCerceve": {
     "message": "Cor e borda"
-  },
-  "gorunumAlt": {
-    "message": "Aparência"
   },
   "yakalamaYontemi": {
     "message": "Captura"
@@ -1390,9 +1369,6 @@
   },
   "mYeniGrup": {
     "message": "Novo grupo…"
-  },
-  "mYinelenenKartlar": {
-    "message": "Blocos duplicados"
   },
   "mCopKutusu": {
     "message": "Lixeira"
@@ -1634,9 +1610,6 @@
   "sekmeleriKaydetBaslik": {
     "message": "Salvar abas abertas como grupo"
   },
-  "sekmeleriKaydetMetin": {
-    "message": "As abas desta janela serão adicionadas a um novo grupo como blocos. Desmarque as que você não quer."
-  },
   "nSekmeKaydedildi": {
     "message": "$1 abas salvas em um novo grupo"
   },
@@ -1660,9 +1633,6 @@
   },
   "alanAc": {
     "message": "Abrir"
-  },
-  "yenidenAdlandir": {
-    "message": "Renomear"
   },
   "grubaDonustur": {
     "message": "Converter em grupo"
@@ -1786,9 +1756,6 @@
   },
   "ekrandanSec": {
     "message": "Escolher uma cor da tela"
-  },
-  "arayuzAlt": {
-    "message": "Efeitos"
   },
   "renkliSimgeler": {
     "message": "Ícones coloridos"
@@ -1948,9 +1915,6 @@
   },
   "kucukPencere": {
     "message": "Janela pequena no canto"
-  },
-  "gizliKipBilgi": {
-    "message": "Algumas versões do Chrome podem mostrar por instantes uma barra de \"depuração\" no topo durante a captura (as versões recentes não). É um aviso do próprio Chrome; a permissão é usada só para capturar as imagens dos blocos."
   },
   "hazirGruplar": {
     "message": "Grupos prontos"
@@ -2572,5 +2536,29 @@
   },
   "alanDosyadaYok": {
     "message": "Este arquivo não tem espaços de trabalho"
+  },
+  "koseDaire": {
+    "message": "Círculo"
+  },
+  "kartSekli": {
+    "message": "Formato dos blocos"
+  },
+  "sekilKare": {
+    "message": "Reto"
+  },
+  "sekilYuvarlak": {
+    "message": "Arredondado"
+  },
+  "yerlesimBolum": {
+    "message": "Layout"
+  },
+  "logoGorselBolum": {
+    "message": "Logos e imagens"
+  },
+  "klasorlerBolum": {
+    "message": "Pastas"
+  },
+  "gizliKipBilgi": {
+    "message": "Algumas versões do Chrome podem mostrar por instantes uma barra de \"depuração\" no topo durante a captura (as versões recentes não). É um aviso do próprio Chrome; a permissão é usada só para capturar as imagens dos blocos."
   }
 }

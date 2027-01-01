@@ -3812,12 +3812,10 @@ body.renkliSimgeler .gorunumBolum .altTema     .altAd > svg { color: #f5b041; }
 body.renkliSimgeler .gorunumBolum .altArka     .altAd > svg { color: #f06292; }
 body.renkliSimgeler .gorunumBolum .altGrupMenu .altAd > svg { color: #5aa9ff; }
 body.renkliSimgeler .gorunumBolum .altYazi     .altAd > svg { color: #ff8a65; }
-body.renkliSimgeler .gorunumBolum .altArayuz   .altAd > svg { color: #4fd1c5; }
 html.acikMod body.renkliSimgeler .gorunumBolum .altTema     .altAd > svg { color: #c27c12; }
 html.acikMod body.renkliSimgeler .gorunumBolum .altArka     .altAd > svg { color: #c2185b; }
 html.acikMod body.renkliSimgeler .gorunumBolum .altGrupMenu .altAd > svg { color: #1f63c4; }
 html.acikMod body.renkliSimgeler .gorunumBolum .altYazi     .altAd > svg { color: #d84315; }
-html.acikMod body.renkliSimgeler .gorunumBolum .altArayuz   .altAd > svg { color: #0f8577; }
 
 /* Kartlar ve Goruntu Yakalama alt bolumleri (1.5.7) */
 :is(.kartBolum, .yakalamaBolum) .altAcilir:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
@@ -4074,7 +4072,7 @@ body.basitMod #grupSeridi { flex: 0 1 auto; }
 body.basitMod:not(.camGorunum) #ustSerit { justify-content: center; }
 body.basitMod.camGorunum #ustSerit { left: 50%; transform: translateX(-50%); }
 /* Basit: kisa ayar paneli - ayrintili bolumler gizli */
-body.basitMod #ayarPanel :is(.altGrupMenu, .altYazi, .altArayuz, .altKurulum, .altKRenk,
+body.basitMod #ayarPanel :is(.altGrupMenu, .altYazi, .altKurulum, .altKRenk,
     .yakalamaBolum, .sistemBolum) { display: none !important; }
 body:not(.basitMod) .basitYalniz { display: none !important; }
 body.basitMod #ayarPanel .gelismisYalniz { display: none !important; }
@@ -4425,3 +4423,55 @@ html.acikMod #ayarPanel .bolum.acik {
         repeating-conic-gradient(#c8c8c8 0 25%, #fff 0 50%) 0 0 / 8px 8px;
 }
 
+
+/* ---------- KART KOSESI: DAIRE (1.7.5) ----------
+   Ayarlar > Kart Sekli. Gorsel kutusu ve "+" kutusu tam daire;
+   kartin kendisi (baslik dahil) 20px kosede kalir. */
+body.kartDaire .kart:not(.klasorKart) .kartGorsel,
+body.kartDaire .ekleKutu {
+    /* Her oranda tam daire: cap = gorsel yuksekligi, kartin ortasinda */
+    width: var(--kart-gorsel-boy);
+    max-width: 100%;
+    margin-inline: auto;
+    border-radius: 50%;
+}
+/* Klasor kutusu daire olmaz (9 logoluk mozaigin koseleri kesilirdi):
+   ayni boyda yuvarlak kose kare, telefondaki klasor gibi */
+body.kartDaire .klasorKart .kartGorsel {
+    width: var(--kart-gorsel-boy);
+    max-width: 100%;
+    margin-inline: auto;
+    border-radius: 24%;
+}
+
+/* Tasi listesi ve "Klasor sec" penceresi: Ana Sayfa blogu ile gruplar
+   arasindaki ayrac (1.7.5) */
+.tasiAyrac {
+    height: 1px;
+    min-height: 0 !important;
+    margin: 5px 10px !important;
+    padding: 0 !important;
+    background: var(--cerceve, rgba(127, 127, 127, .25));
+    pointer-events: none;
+}
+
+/* Kart Sekli secimi (1.7.5) */
+.sekilKartlari { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+.sekilKart {
+    display: flex; flex-direction: column; align-items: center; gap: 7px;
+    padding: 10px 4px 8px; border: 1px solid var(--cerceve); border-radius: var(--k2);
+    background: rgba(var(--on), .03); color: var(--metin); font: inherit; font-size: 11.5px; cursor: pointer;
+}
+.sekilKart:hover { border-color: rgba(var(--on), .25); }
+.sekilKart.secili { border-color: var(--vurgu); background: rgba(var(--on), .08); }
+.sekilKart > i { width: 30px; height: 30px; background: var(--vurgu); opacity: .85; }
+.sk_yuvarlak { border-radius: 8px; }
+.sk_daire { border-radius: 50%; }
+
+/* Kartlar'in yeni alt bolumleri (1.7.5) */
+body.renkliSimgeler .altKYerlesim .altAd > svg { color: #a3d65c; }
+body.renkliSimgeler .altKLogo     .altAd > svg { color: #ff6f9c; }
+body.renkliSimgeler .altKKlasor   .altAd > svg { color: #ffb74d; }
+html.acikMod body.renkliSimgeler .altKYerlesim .altAd > svg { color: #5f8f1f; }
+html.acikMod body.renkliSimgeler .altKLogo     .altAd > svg { color: #c2185b; }
+html.acikMod body.renkliSimgeler .altKKlasor   .altAd > svg { color: #b26a00; }

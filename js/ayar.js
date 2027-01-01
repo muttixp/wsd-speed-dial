@@ -102,6 +102,7 @@ export const VARSAYILAN = {
     grupAktifYaziRengi: '',     // bos = genel metin rengi; acik renkli aktif sekmede okunmasi icin
     grupAktifIkonRengi: '',     // bos = aktif sekme yazi rengi (zemine gore) - 1.5.5
     grupKose: 9,                // grup sekmesi kose yaricapi
+    kartSekli: 'yuvarlak',      // 1.7.5: kare | yuvarlak (grupKose'ye uyar) | daire
     grupBoyut: 100,             // sekme olcegi (%) - yazi, ikon ve dolgu birlikte
     grubuHatirla: true,         // (eski) acilista son bakilan grup mu, Ana Sayfa mi
     seritUstte: false,          // 1.5.9: grup menusu sayfanin tam ustunde

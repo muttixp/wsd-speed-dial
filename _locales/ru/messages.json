@@ -29,9 +29,6 @@
   "aktifGrupRengi": {
     "message": "Цвет активной группы"
   },
-  "aktifGrupSaydamligi": {
-    "message": "Прозрачность активной группы"
-  },
   "anaSayfaGrubunuGoster": {
     "message": "Группа «Главная»"
   },
@@ -257,9 +254,6 @@
   "resmiIndir": {
     "message": "Скачать изображение"
   },
-  "sekmeZeminSaydamligi": {
-    "message": "Прозрачность фона"
-  },
   "sil": {
     "message": "Удалить"
   },
@@ -268,9 +262,6 @@
   },
   "siralamakIcinTutamactanSurukleyin": {
     "message": "Перетащите за ручку, чтобы изменить порядок."
-  },
-  "sonGrubuHatirla": {
-    "message": "Запоминать последнюю группу"
   },
   "sonaKaydir": {
     "message": "Прокрутить в конец"
@@ -307,9 +298,6 @@
   },
   "yedekYukleniyor": {
     "message": "Импорт резервной копии"
-  },
-  "yedektenYukle": {
-    "message": "Восстановить из копии"
   },
   "yeniGrup": {
     "message": "Новая группа"
@@ -1148,9 +1136,6 @@
   "yedekTanindi": {
     "message": "✓ Распознано: $1 · групп: $2 · плиток: $3"
   },
-  "htmlDosyasindanIctar": {
-    "message": "Импорт из HTML-файла"
-  },
   "yerImleriniIceAktar": {
     "message": "Импорт закладок"
   },
@@ -1290,19 +1275,13 @@
     "message": "Новых групп: $1"
   },
   "yaziVePanel": {
-    "message": "Текст и панель"
+    "message": "Текст и эффекты"
   },
   "davranis": {
     "message": "Поведение"
   },
-  "boyutVeYerlesim": {
-    "message": "Размер и расположение"
-  },
   "renkVeCerceve": {
     "message": "Цвет и рамка"
-  },
-  "gorunumAlt": {
-    "message": "Внешний вид"
   },
   "yakalamaYontemi": {
     "message": "Снимок"
@@ -1390,9 +1369,6 @@
   },
   "mYeniGrup": {
     "message": "Новая группа…"
-  },
-  "mYinelenenKartlar": {
-    "message": "Повторяющиеся плитки"
   },
   "mCopKutusu": {
     "message": "Корзина"
@@ -1634,9 +1610,6 @@
   "sekmeleriKaydetBaslik": {
     "message": "Сохранить открытые вкладки в группу"
   },
-  "sekmeleriKaydetMetin": {
-    "message": "Вкладки этого окна будут добавлены в новую группу. Снимите отметку с ненужных."
-  },
   "nSekmeKaydedildi": {
     "message": "Создана новая группа (вкладок: $1)"
   },
@@ -1660,9 +1633,6 @@
   },
   "alanAc": {
     "message": "Открыть"
-  },
-  "yenidenAdlandir": {
-    "message": "Переименовать"
   },
   "grubaDonustur": {
     "message": "Преобразовать в группу"
@@ -1786,9 +1756,6 @@
   },
   "ekrandanSec": {
     "message": "Взять цвет с экрана"
-  },
-  "arayuzAlt": {
-    "message": "Эффекты"
   },
   "renkliSimgeler": {
     "message": "Цветные значки"
@@ -1948,9 +1915,6 @@
   },
   "kucukPencere": {
     "message": "Маленькое окно в углу"
-  },
-  "gizliKipBilgi": {
-    "message": "Некоторые версии Chrome во время снимка могут ненадолго показать вверху панель «отладки» (в новых версиях её нет). Это уведомление самого Chrome; разрешение используется только для снимков плиток."
   },
   "hazirGruplar": {
     "message": "Готовые группы"
@@ -2572,5 +2536,29 @@
   },
   "alanDosyadaYok": {
     "message": "В этом файле нет рабочих областей"
+  },
+  "koseDaire": {
+    "message": "Круг"
+  },
+  "kartSekli": {
+    "message": "Форма плиток"
+  },
+  "sekilKare": {
+    "message": "Прямые углы"
+  },
+  "sekilYuvarlak": {
+    "message": "Скруглённые"
+  },
+  "yerlesimBolum": {
+    "message": "Расположение"
+  },
+  "logoGorselBolum": {
+    "message": "Логотипы и изображения"
+  },
+  "klasorlerBolum": {
+    "message": "Папки"
+  },
+  "gizliKipBilgi": {
+    "message": "Некоторые версии Chrome во время снимка могут ненадолго показать вверху панель «отладки» (в новых версиях её нет). Это уведомление самого Chrome; разрешение используется только для снимков плиток."
   }
 }

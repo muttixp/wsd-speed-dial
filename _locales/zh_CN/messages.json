@@ -29,9 +29,6 @@
   "aktifGrupRengi": {
     "message": "当前分组颜色"
   },
-  "aktifGrupSaydamligi": {
-    "message": "当前分组不透明度"
-  },
   "anaSayfaGrubunuGoster": {
     "message": "“主页”分组"
   },
@@ -257,9 +254,6 @@
   "resmiIndir": {
     "message": "下载图片"
   },
-  "sekmeZeminSaydamligi": {
-    "message": "背景不透明度"
-  },
   "sil": {
     "message": "删除"
   },
@@ -268,9 +262,6 @@
   },
   "siralamakIcinTutamactanSurukleyin": {
     "message": "拖动手柄调整顺序。"
-  },
-  "sonGrubuHatirla": {
-    "message": "记住上次的分组"
   },
   "sonaKaydir": {
     "message": "滚动到末尾"
@@ -307,9 +298,6 @@
   },
   "yedekYukleniyor": {
     "message": "正在加载备份"
-  },
-  "yedektenYukle": {
-    "message": "从备份恢复"
   },
   "yeniGrup": {
     "message": "新建分组"
@@ -1148,9 +1136,6 @@
   "yedekTanindi": {
     "message": "✓ 已识别：$1 · $2 个分组 · $3 个磁贴"
   },
-  "htmlDosyasindanIctar": {
-    "message": "从 HTML 文件导入"
-  },
   "yerImleriniIceAktar": {
     "message": "导入书签"
   },
@@ -1290,19 +1275,13 @@
     "message": "$1 个新分组"
   },
   "yaziVePanel": {
-    "message": "文字和面板"
+    "message": "文字和效果"
   },
   "davranis": {
     "message": "行为"
   },
-  "boyutVeYerlesim": {
-    "message": "尺寸和布局"
-  },
   "renkVeCerceve": {
     "message": "颜色和边框"
-  },
-  "gorunumAlt": {
-    "message": "外观"
   },
   "yakalamaYontemi": {
     "message": "截图"
@@ -1390,9 +1369,6 @@
   },
   "mYeniGrup": {
     "message": "新建分组…"
-  },
-  "mYinelenenKartlar": {
-    "message": "重复磁贴"
   },
   "mCopKutusu": {
     "message": "回收站"
@@ -1634,9 +1610,6 @@
   "sekmeleriKaydetBaslik": {
     "message": "将打开的标签页保存为分组"
   },
-  "sekmeleriKaydetMetin": {
-    "message": "此窗口中的标签页将作为磁贴添加到新分组。取消勾选不需要的标签页。"
-  },
   "nSekmeKaydedildi": {
     "message": "已将 $1 个标签页保存到新分组"
   },
@@ -1660,9 +1633,6 @@
   },
   "alanAc": {
     "message": "打开"
-  },
-  "yenidenAdlandir": {
-    "message": "重命名"
   },
   "grubaDonustur": {
     "message": "转换为分组"
@@ -1786,9 +1756,6 @@
   },
   "ekrandanSec": {
     "message": "从屏幕上取色"
-  },
-  "arayuzAlt": {
-    "message": "效果"
   },
   "renkliSimgeler": {
     "message": "彩色图标"
@@ -1948,9 +1915,6 @@
   },
   "kucukPencere": {
     "message": "角落小窗口"
-  },
-  "gizliKipBilgi": {
-    "message": "部分 Chrome 版本截图时可能会在顶部短暂显示“调试”提示栏（新版本不再显示）。这是 Chrome 自身的提示；该权限仅用于截取磁贴图片。"
   },
   "hazirGruplar": {
     "message": "预制分组"
@@ -2572,5 +2536,29 @@
   },
   "alanDosyadaYok": {
     "message": "此文件中没有工作区"
+  },
+  "koseDaire": {
+    "message": "圆形"
+  },
+  "kartSekli": {
+    "message": "磁贴形状"
+  },
+  "sekilKare": {
+    "message": "直角"
+  },
+  "sekilYuvarlak": {
+    "message": "圆角"
+  },
+  "yerlesimBolum": {
+    "message": "布局"
+  },
+  "logoGorselBolum": {
+    "message": "图标和图片"
+  },
+  "klasorlerBolum": {
+    "message": "文件夹"
+  },
+  "gizliKipBilgi": {
+    "message": "部分 Chrome 版本截图时可能会在顶部短暂显示“调试”提示栏（新版本不再显示）。这是 Chrome 自身的提示；该权限仅用于截取磁贴图片。"
   }
 }

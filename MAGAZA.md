@@ -201,7 +201,7 @@ Looks
 - Light and dark mode, ready-made themes, save your own theme
 - Optional frosted-glass look for menus, panels and the search box
 - Wallpaper, background tinting (hue shift or duotone)
-- Tile ratio, size, spacing, borders
+- Tile shape (square, rounded or circle), ratio, size, spacing, borders
 - One corner setting for tiles, tabs, menus, windows and buttons
 - Group menu colors (including text colors) and size; side toolbar can auto-hide
 
@@ -374,7 +374,8 @@ Görünüm
 - Açık ve koyu mod, hazır temalar, kendi temanızı kaydetme
 - İsteğe bağlı buzlu cam görünümü: menüler, paneller, arama kutusu
 - Duvar kâğıdı, zemin renklendirme (ton kaydırma ya da iki renk)
-- Kart oranı, boyutu, boşluğu, çerçevesi
+- Kart şekli (köşeli, yuvarlak köşe, daire), oranı, boyutu, boşluğu,
+  çerçevesi
 - Kart, sekme, menü, pencere ve düğmeler için tek köşe ayarı
 - Grup menüsü renkleri (yazı renkleri dahil) ve boyutu; yan araç paneli kendini gizleyebilir
 
@@ -547,7 +548,8 @@ FVD Speed Dial? Короткая инструкция перенесёт и из
 - Светлая и тёмная тема, готовые темы, сохранение своей темы
 - Эффект матового стекла для меню, панелей и строки поиска (по желанию)
 - Обои, тонирование фона (сдвиг оттенка или два цвета)
-- Пропорции, размер, отступы и рамки плиток
+- Форма плиток (прямые углы, скруглённые, круг), пропорции, размер,
+  отступы и рамки
 - Единое скругление углов для плиток, вкладок, меню, окон и кнопок
 - Цвета меню групп (включая цвет текста) и размер; боковая панель
   может скрываться сама
@@ -732,7 +734,8 @@ Aparência
 - Efeito de vidro fosco opcional para menus, painéis e barra de
   pesquisa
 - Papel de parede, tonalização do fundo (deslocar matiz ou duas cores)
-- Proporção, tamanho, espaçamento e bordas dos blocos
+- Formato dos blocos (reto, arredondado ou círculo), proporção, tamanho,
+  espaçamento e bordas
 - Um único ajuste de cantos para blocos, abas, menus, janelas e botões
 - Cores do menu de grupos (incluindo cores do texto) e tamanho; a
   barra lateral pode se ocultar automaticamente
@@ -918,7 +921,8 @@ Aspecto
 - Efecto de vidrio esmerilado opcional para menús, paneles y la barra
   de búsqueda
 - Fondo de pantalla, tinte del fondo (desplazar tono o dos colores)
-- Proporción, tamaño, espaciado y bordes de los mosaicos
+- Forma de los mosaicos (recto, redondeado o círculo), proporción,
+  tamaño, espaciado y bordes
 - Un solo ajuste de esquinas para mosaicos, pestañas, menús, ventanas
   y botones
 - Colores del menú de grupos (incluido el color del texto) y tamaño;
@@ -1101,7 +1105,8 @@ OneDrive чи Google Drive, — і WSD сам записуватиме туди 
 - Світлий і темний режими, готові теми, збереження власної теми
 - Необов'язковий ефект матового скла для меню, панелей і рядка пошуку
 - Шпалери, тонування фону (зсув відтінку або два кольори)
-- Пропорції, розмір, відступи й рамки плиток
+- Форма плиток (прямі кути, заокруглені, коло), пропорції, розмір,
+  відступи й рамки
 - Одне налаштування заокруглення кутів для плиток, вкладок, меню,
   вікон і кнопок
 - Кольори панелі груп (зокрема кольори тексту) і розмір; бічна панель
@@ -1209,6 +1214,11 @@ Ekran görüntüsü için öneri sırası:
 3. Kart düzenleme penceresi
 4. Arama sonuçları
 5. Yinelenen kartlar ya da çöp kutusu
+
+### 1.7.5 ile yapılacaklar (mağaza paneli)
+
+- Uzun açıklama (EN, TR, RU, PT, ES, UK): görünüm listesindeki kart satırına
+  "kart şekli" eklendi. İsteğe bağlı.
 
 ### 1.7.4 ile yapılacaklar (mağaza paneli)
 

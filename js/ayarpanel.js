@@ -513,11 +513,16 @@ function gorunumuUygula(ayar) {
     // Artik kartlar, sekmeler, pencereler, menuler ve dugmeler hep buradan.
     // --k1/--k3 kucuk/buyuk ogeler icin ayni orandan turetiliyor (9 -> 6/9/14,
     // eski sabit degerler). 0'da hap bicimli ogeler de kose oluyor.
+    // KART SEKLI (1.7.5): yalniz kartlar. 'kare' = kose 0, 'yuvarlak' = bu
+    // kaydirici, 'daire' = gorsel kutusu tam daire (css: body.kartDaire).
     {
-        const r = ayar.grupKose ?? 9;
+        const daire = ayar.kartSekli === 'daire';
+        const r = Math.min(ayar.grupKose ?? 9, 20);
         const s = document.documentElement.style;
+        document.body.classList.toggle('kartDaire', daire);
         s.setProperty('--grup-kose', r + 'px');
-        s.setProperty('--kart-kose', r + 'px');
+        s.setProperty('--kart-kose', (ayar.kartSekli === 'kare' ? 0 : r) + 'px');
+        kartSekliniGoster(ayar);
         s.setProperty('--k1', Math.round(r * 2 / 3) + 'px');
         s.setProperty('--k2', r + 'px');
         s.setProperty('--k3', Math.round(r * 14 / 9) + 'px');
@@ -710,7 +715,8 @@ function gorunumuUygula(ayar) {
 function bolumleriKur() {
     // Son acik bolum hatirlaniyor (yalnizca bu tarayicida; ayar degil).
     // b: ana bolum sirasi, a: Sistem'deki alt bolum sirasi; -1 = hepsi kapali.
-    const ANAHTAR = 'wsdAyarBolum';
+    // Sira ile saklaniyor: bolumler yer degistirince anahtar da degisir (1.7.5)
+    const ANAHTAR = 'wsdAyarBolum2';
     const bolumler = [...document.querySelectorAll('#ayarPanel .bolum')];
     const altlar = [...document.querySelectorAll('#ayarPanel .altAcilir')];
     let durum = null;
@@ -967,9 +973,8 @@ function yedekAraclariniKur() {
     };
 
     // Toplu gorsel kilidi (1.6.4) - tum koleksiyon
-    // Gelismis: Gorsel Yakalama bolumu; Basit: Kartlar bolumu (B)
-    for (const [id, kilitle] of [['ayHepsiniKilitle', true], ['ayKilitleriAc', false],
-                                 ['ayHepsiniKilitleB', true], ['ayKilitleriAcB', false]]) {
+    // Kartlar > Logo ve Gorsel, iki modda da (1.7.5; once Yakalama'da da vardi)
+    for (const [id, kilitle] of [['ayHepsiniKilitleB', true], ['ayKilitleriAcB', false]]) {
         document.getElementById(id)?.addEventListener('click', async () => {
             (await import('./etkilesim.js')).gorselleriKilitle(null, kilitle);
         });
@@ -1376,6 +1381,9 @@ function grupGosterimSegmenti() {
             document.dispatchEvent(new CustomEvent('wsd-ayar-tazele'));
         });
     }
+    for (const b of document.querySelectorAll('#ayKartSekli .sekilKart')) {
+        b.addEventListener('click', async () => gorunumuUygula(await ayarYaz({ kartSekli: b.dataset.sekil })));
+    }
     ayarlariAl().then(a => { hazirDuzeniGoster(a); anaDuzenSatirlari(a); }).catch(() => {});
     document.getElementById('ayAnaLogoKoy')?.addEventListener('click', async () => {
         const { kokKlasoruAl } = await import('./yerimi.js');
@@ -1405,6 +1413,18 @@ function grupGosterimSegmenti() {
 function anaDuzenSatirlari(a) {
     const acik = !!a && !!a.anaDuzen && a.anaDuzen !== 'yok';
     for (const s of document.querySelectorAll('.anaDuzenSatiri')) s.hidden = !acik;
+}
+
+/** Kart Sekli (1.7.5): Basit'te ayarlarin basinda, Gelismis'te Kartlar'da */
+function kartSekliniGoster(a) {
+    const blok = document.getElementById('kartSekliBlogu');
+    const yer = document.getElementById(a.basitMod === true ? 'ustDuzenYeri' : 'kartSekliYeri');
+    if (blok && yer && blok.parentElement !== yer) yer.appendChild(blok);
+    const secili = ['kare', 'daire'].includes(a.kartSekli) ? a.kartSekli : 'yuvarlak';
+    for (const b of document.querySelectorAll('#ayKartSekli .sekilKart')) {
+        b.classList.toggle('secili', b.dataset.sekil === secili);
+        b.setAttribute('aria-pressed', String(b.dataset.sekil === secili));
+    }
 }
 
 /** Duzen blogu: Basit'te ayarlarin basinda, Gelismis'te Ana Sayfa bolumunde */

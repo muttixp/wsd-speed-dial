@@ -29,9 +29,6 @@
   "aktifGrupRengi": {
     "message": "Active Group Color"
   },
-  "aktifGrupSaydamligi": {
-    "message": "Active Group Opacity"
-  },
   "anaSayfaGrubunuGoster": {
     "message": "Home Group"
   },
@@ -257,9 +254,6 @@
   "resmiIndir": {
     "message": "Download Image"
   },
-  "sekmeZeminSaydamligi": {
-    "message": "Background Opacity"
-  },
   "sil": {
     "message": "Delete"
   },
@@ -268,9 +262,6 @@
   },
   "siralamakIcinTutamactanSurukleyin": {
     "message": "Drag the handle to reorder."
-  },
-  "sonGrubuHatirla": {
-    "message": "Remember Last Group"
   },
   "sonaKaydir": {
     "message": "Scroll to end"
@@ -307,9 +298,6 @@
   },
   "yedekYukleniyor": {
     "message": "Loading backup"
-  },
-  "yedektenYukle": {
-    "message": "Restore backup"
   },
   "yeniGrup": {
     "message": "New Group"
@@ -1148,9 +1136,6 @@
   "yedekTanindi": {
     "message": "✓ Recognised: $1 · $2 groups · $3 tiles"
   },
-  "htmlDosyasindanIctar": {
-    "message": "Import from HTML file"
-  },
   "yerImleriniIceAktar": {
     "message": "Import Bookmarks"
   },
@@ -1290,19 +1275,13 @@
     "message": "$1 new groups"
   },
   "yaziVePanel": {
-    "message": "Text and Panel"
+    "message": "Text and Effects"
   },
   "davranis": {
     "message": "Behaviour"
   },
-  "boyutVeYerlesim": {
-    "message": "Size and Layout"
-  },
   "renkVeCerceve": {
     "message": "Color and Border"
-  },
-  "gorunumAlt": {
-    "message": "Appearance"
   },
   "yakalamaYontemi": {
     "message": "Capture"
@@ -1390,9 +1369,6 @@
   },
   "mYeniGrup": {
     "message": "New group…"
-  },
-  "mYinelenenKartlar": {
-    "message": "Duplicate cards"
   },
   "mCopKutusu": {
     "message": "Trash"
@@ -1634,9 +1610,6 @@
   "sekmeleriKaydetBaslik": {
     "message": "Save open tabs as group"
   },
-  "sekmeleriKaydetMetin": {
-    "message": "Tabs in this window will be added to a new group as cards. Untick the ones you don’t want."
-  },
   "nSekmeKaydedildi": {
     "message": "$1 tabs saved to a new group"
   },
@@ -1660,9 +1633,6 @@
   },
   "alanAc": {
     "message": "Open"
-  },
-  "yenidenAdlandir": {
-    "message": "Rename"
   },
   "grubaDonustur": {
     "message": "Convert to group"
@@ -1786,9 +1756,6 @@
   },
   "ekrandanSec": {
     "message": "Pick a color from the screen"
-  },
-  "arayuzAlt": {
-    "message": "Effects"
   },
   "renkliSimgeler": {
     "message": "Colored Icons"
@@ -1948,9 +1915,6 @@
   },
   "kucukPencere": {
     "message": "Small Corner Window"
-  },
-  "gizliKipBilgi": {
-    "message": "Some Chrome versions may briefly show a \"debugging\" bar at the top while capturing (newer versions don't). It is Chrome's own notice; the permission is used only to capture tile images."
   },
   "hazirGruplar": {
     "message": "Ready-made Groups"
@@ -2572,5 +2536,29 @@
   },
   "alanDosyadaYok": {
     "message": "This file has no workspaces"
+  },
+  "koseDaire": {
+    "message": "Circle"
+  },
+  "kartSekli": {
+    "message": "Tile Shape"
+  },
+  "sekilKare": {
+    "message": "Square"
+  },
+  "sekilYuvarlak": {
+    "message": "Rounded"
+  },
+  "yerlesimBolum": {
+    "message": "Layout"
+  },
+  "logoGorselBolum": {
+    "message": "Logos and Images"
+  },
+  "klasorlerBolum": {
+    "message": "Folders"
+  },
+  "gizliKipBilgi": {
+    "message": "Some Chrome versions may briefly show a \"debugging\" bar at the top while capturing (newer versions don't). It is Chrome's own notice; the permission is used only to capture tile images."
   }
 }

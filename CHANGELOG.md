@@ -3,6 +3,31 @@
 Sürüm numaraları [Semantic Versioning](https://semver.org/lang/tr/)
 kurallarına uyar.
 
+## [1.7.5] — 2027-01-01
+
+### Eklendi
+- **Kart Şekli**: Köşeli / Yuvarlak köşe / Daire (`kartSekli`), resimli üç
+  düğme. Basit modda ayarların başında, Gelişmiş modda Kartlar
+  bölümünün en üstü. Daire: görsel kutusu ve "+" tam daire (çap = görsel
+  yüksekliği); klasör kutusu aynı boyda yuvarlak köşe kare. Yuvarlak köşe,
+  Köşe Yuvarlaklığı kaydırıcısına uyar.
+
+### Değişti
+- Ayarlar › Kartlar: "Boyut ve Yerleşim" dörde bölündü (Boyut, Yerleşim,
+  Logo ve Görsel, Klasörler); Başlıklar anahtarı Başlık'a taşındı; toplu
+  görsel kilidi yalnız Logo ve Görsel'de. Görünüm: "Yazı ve Panel" ile
+  "Efektler" → "Yazı ve Efektler". Ayar değerleri aynı.
+- Kullanılmayan dil anahtarları silindi.
+- Yenilikler penceresinden 1.6.6 çıkarıldı (1.7.0 ve sonrası kalıyor).
+- Sağ tık menüsü: Ana Sayfa, hemen altında Ana Sayfa klasörleri (↳), ayraç,
+  sonra gruplar (eskiden Ana Sayfa klasörleri en alta düşüyordu). Ana Sayfa
+  klasörü işareti değişince menü yeniden kurulur.
+- `tumKlasorleriAl`: aynı sıra (Ana Sayfa klasörleri Ana Sayfa'nın altında,
+  derinlik 1) ve ayraç bayrağı; Taşı penceresi ve kart düzenleme grup
+  listesinde ayraç.
+- "Klasör seç…" penceresi: yalnız alt klasörler ve alt klasörü olan
+  grup / Ana Sayfa klasörü (klasörsüz gruplar menüde zaten tıklanıyor).
+
 ## [1.7.4] — 2026-11-23
 
 ### Eklendi

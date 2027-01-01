@@ -11,7 +11,7 @@
 
 // WSD Speed Dial - servis iscisi
 
-import { kokKlasoruAl, gruplariAl, gorunurGruplariAl, urlNormalle, klasorZinciri, ALAN_KOK_ADI } from './yerimi.js';
+import { kokKlasoruAl, gruplariAl, gorunurGruplariAl, urlNormalle, klasorZinciri, ALAN_KOK_ADI, anaKlasorIdleri } from './yerimi.js';
 import { c } from './dil.js';
 import { yakalamayaEkle, kuyrugaDevamEt, kuyrugaTemizle, sonBasliklar } from './yakalama.js';
 import { simgeyiUygula } from './simge.js';
@@ -182,7 +182,20 @@ async function menuyuKur() {
         await menuOgesi({ id: 'wsdSekmeKaydet', contexts: ['action'],
                           title: chrome.i18n.getMessage('mSekmeleriAlanaKaydet') || 'Sekmeleri çalışma alanına kaydet…' });
 
-        const gruplar = await gorunurGruplariAl();
+        // SIRA (1.7.5): Ana Sayfa, hemen altinda Ana Sayfa klasorleri (↳),
+        // ayrac, sonra gruplar. Eskiden Ana Sayfa klasorleri olusturulma
+        // sirasiyla en alta dusuyordu.
+        const hamGruplar = await gorunurGruplariAl();
+        const anaIdler = hamGruplar.some(g => g.kokMu) ? await anaKlasorIdleri() : new Set();
+        const anaMi = g => !g.kokMu && anaIdler.has(g.id);
+        const gruplar = [
+            ...hamGruplar.filter(g => g.kokMu),
+            ...hamGruplar.filter(anaMi).map(g => ({ ...g, baslik: '\u21B3 ' + g.baslik, anaKlasor: true })),
+            ...hamGruplar.filter(g => !g.kokMu && !anaMi(g))
+        ];
+        // Ana Sayfa blogundan sonraki ilk grup: oncesine ayrac
+        const ilkGrupId = gruplar.find(g => !g.kokMu && !g.anaKlasor)?.id;
+        const ayracGerek = id => id === ilkGrupId && gruplar[0] && (gruplar[0].kokMu || gruplar[0].anaKlasor);
         const kok = await kokKlasoruAl();
         const baslik = chrome.i18n.getMessage('actionTitle') || "WSD Speed Dial'e ekle";
 
@@ -242,7 +255,10 @@ async function menuyuKur() {
                 await menuOgesi({ id: 'wsdAyrac:' + id, parentId: dal, type: 'separator', contexts: BAGLAMLAR });
                 for (const a of altlar) await ekle(a.id, a.title || '\u2014', dal, a, derinlik + 1);
             };
-            for (const g of gruplar) await ekle(g.id, g.baslik, 'wsdKok', g.kokMu ? null : agac.get(g.id), 0);
+            for (const g of gruplar) {
+                if (ayracGerek(g.id)) await menuOgesi({ id: 'wsdBlokAyrac', parentId: 'wsdKok', type: 'separator', contexts: BAGLAMLAR });
+                await ekle(g.id, g.baslik, 'wsdKok', g.kokMu ? null : agac.get(g.id), 0);
+            }
             return;
         }
 
@@ -254,6 +270,7 @@ async function menuyuKur() {
             await menuOgesi({ id: 'wsdAyrac', parentId: 'wsdKok', type: 'separator', contexts: BAGLAMLAR });
         }
         for (const g of gruplar) {
+            if (ayracGerek(g.id)) await menuOgesi({ id: 'wsdBlokAyrac', parentId: 'wsdKok', type: 'separator', contexts: BAGLAMLAR });
             await menuOgesi({ id: 'wsdGrup:' + g.id, parentId: 'wsdKok', title: g.baslik, contexts: BAGLAMLAR });
         }
         })();
@@ -382,6 +399,11 @@ chrome.storage.onChanged.addListener((d, alan) => {
         // Sag tik menu kipi degistiyse menu yeniden kurulsun
         const o = d.ayarlar.oldValue || {}, y = d.ayarlar.newValue || {};
         if ((o.sagTikMenu || 'pencere') !== (y.sagTikMenu || 'pencere') || (o.sagTikAlan !== false) !== (y.sagTikAlan !== false)) menuyuTazele();
+    }
+    // Ana Sayfa klasoru isareti degisti (Ana Sayfa'ya tasi vb.): menudeki sira da degisir (1.7.5)
+    if (alan === 'local' && d.grupGorunumleri) {
+        const isaret = v => Object.keys(v || {}).filter(id => v[id]?.anaKlasor).sort().join(',');
+        if (isaret(d.grupGorunumleri.oldValue) !== isaret(d.grupGorunumleri.newValue)) menuyuTazele();
     }
 });
 

@@ -37,11 +37,32 @@ async function kur() {
     el('secAdres').title = b.url;
 
     const liste = el('secListe');
-    const klasorler = await tumKlasorleriAl();
+    const tumu = await tumKlasorleriAl();
+    // YALNIZ KLASORLER (1.7.5): klasoru olmayan gruplar sag tik menusunde
+    // zaten dogrudan tiklaniyor; burada tekrar etmelerine gerek yok.
+    // Kalan: alt klasorler + alt klasoru olan grup/Ana Sayfa klasoru (agacin
+    // dali olarak) + bunlar varsa Ana Sayfa.
+    const kokId = tumu.find(k => k.kokMu)?.id;
+    const cocukSay = new Map();
+    for (const k of tumu) if (k.ustId) cocukSay.set(k.ustId, (cocukSay.get(k.ustId) || 0) + 1);
+    const altMi = k => k.ustId && k.ustId !== kokId;                 // grubun/klasorun icinde
+    let klasorler = tumu.filter(k => !k.kokMu && (altMi(k) || (k.anaKlasor
+        ? tumu.some(x => x.ustId === k.id)                           // alt klasoru olan Ana Sayfa klasoru
+        : cocukSay.has(k.id))));                                     // alt klasoru olan grup
+    if (klasorler.some(k => k.ustId === kokId)) klasorler.unshift(tumu.find(k => k.kokMu));
+    // Ayrac yalniz Ana Sayfa blogundan sonraki ilk grupta
+    const ilkGrup = klasorler.find(k => !k.kokMu && !k.anaKlasor && !k.ustId);
+    klasorler = klasorler.map(k => ({ ...k, ayrac: k === ilkGrup && klasorler[0]?.kokMu }));
     const cocuklu = new Set(klasorler.filter(k => k.ustId).map(k => k.ustId));
     const ustu = new Map(klasorler.map(k => [k.id, k.ustId]));
 
     for (const k of klasorler) {
+        if (k.ayrac) {
+            const a = document.createElement('li');
+            a.className = 'tasiAyrac';
+            a.setAttribute('role', 'separator');
+            liste.appendChild(a);
+        }
         const li = document.createElement('li');
         li.dataset.id = k.id;
         li.dataset.yol = k.yol;
@@ -86,7 +107,7 @@ async function kur() {
 
     liste.addEventListener('click', e => {
         const li = e.target.closest('li');
-        if (!li) return;
+        if (!li || li.classList.contains('tasiAyrac')) return;
         // ▸ dali acar/kapar; ADA tiklamak her zaman o klasore ekler
         if (e.target.closest('.tasiOk') && li.classList.contains('dalli')) {
             if (acik.has(li.dataset.id)) acik.delete(li.dataset.id); else acik.add(li.dataset.id);
@@ -107,7 +128,8 @@ async function kur() {
             const a = li.querySelector('.tasiAd').textContent.trim().toLocaleLowerCase('tr');
             return a === t ? 0 : a.startsWith(t) ? 1 : a.includes(t) ? 2 : li.dataset.yol.toLocaleLowerCase('tr').includes(t) ? 3 : -1;
         };
-        return [...liste.children].map((li, i) => ({ li, i, d: derece(li) }))
+        return [...liste.children].filter(li => !li.classList.contains('tasiAyrac'))
+            .map((li, i) => ({ li, i, d: derece(li) }))
             .filter(x => x.d >= 0).sort((a, b) => a.d - b.d || a.i - b.i).map(x => x.li);
     };
     const goster = l => {

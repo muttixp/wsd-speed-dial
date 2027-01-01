@@ -29,9 +29,6 @@
   "aktifGrupRengi": {
     "message": "Aktif Grup Rengi"
   },
-  "aktifGrupSaydamligi": {
-    "message": "Aktif Grup Saydamlığı"
-  },
   "anaSayfaGrubunuGoster": {
     "message": "Ana Sayfa Grubu"
   },
@@ -257,9 +254,6 @@
   "resmiIndir": {
     "message": "Resmi İndir"
   },
-  "sekmeZeminSaydamligi": {
-    "message": "Zemin Saydamlığı"
-  },
   "sil": {
     "message": "Sil"
   },
@@ -268,9 +262,6 @@
   },
   "siralamakIcinTutamactanSurukleyin": {
     "message": "Sıralamak için tutamaçtan sürükleyin."
-  },
-  "sonGrubuHatirla": {
-    "message": "Son Grubu Hatırla"
   },
   "sonaKaydir": {
     "message": "Sona kaydır"
@@ -307,9 +298,6 @@
   },
   "yedekYukleniyor": {
     "message": "Yedek Yükleniyor"
-  },
-  "yedektenYukle": {
-    "message": "Yedekten yükle"
   },
   "yeniGrup": {
     "message": "Yeni Grup"
@@ -1148,9 +1136,6 @@
   "yedekTanindi": {
     "message": "✓ Tanındı: $1 · $2 grup · $3 kart"
   },
-  "htmlDosyasindanIctar": {
-    "message": "HTML dosyasından içe aktar"
-  },
   "yerImleriniIceAktar": {
     "message": "Yer İmlerini İçe Aktar"
   },
@@ -1290,19 +1275,13 @@
     "message": "$1 yeni grup"
   },
   "yaziVePanel": {
-    "message": "Yazı ve Panel"
+    "message": "Yazı ve Efektler"
   },
   "davranis": {
     "message": "Davranış"
   },
-  "boyutVeYerlesim": {
-    "message": "Boyut ve Yerleşim"
-  },
   "renkVeCerceve": {
     "message": "Renk ve Çerçeve"
-  },
-  "gorunumAlt": {
-    "message": "Görünüm"
   },
   "yakalamaYontemi": {
     "message": "Yakalama"
@@ -1390,9 +1369,6 @@
   },
   "mYeniGrup": {
     "message": "Yeni grup…"
-  },
-  "mYinelenenKartlar": {
-    "message": "Yinelenen kartlar"
   },
   "mCopKutusu": {
     "message": "Çöp kutusu"
@@ -1634,9 +1610,6 @@
   "sekmeleriKaydetBaslik": {
     "message": "Açık sekmeleri gruba kaydet"
   },
-  "sekmeleriKaydetMetin": {
-    "message": "Bu penceredeki sekmeler yeni bir gruba kart olarak eklenecek. İstemediklerinizin işaretini kaldırın."
-  },
   "nSekmeKaydedildi": {
     "message": "$1 sekme yeni gruba kaydedildi"
   },
@@ -1660,9 +1633,6 @@
   },
   "alanAc": {
     "message": "Aç"
-  },
-  "yenidenAdlandir": {
-    "message": "Yeniden adlandır"
   },
   "grubaDonustur": {
     "message": "Gruba dönüştür"
@@ -1786,9 +1756,6 @@
   },
   "ekrandanSec": {
     "message": "Ekrandan renk seç"
-  },
-  "arayuzAlt": {
-    "message": "Efektler"
   },
   "renkliSimgeler": {
     "message": "Renkli Simgeler"
@@ -1948,9 +1915,6 @@
   },
   "kucukPencere": {
     "message": "Köşede Küçük Pencere"
-  },
-  "gizliKipBilgi": {
-    "message": "Bazı Chrome sürümleri yakalarken üstte kısa süre \"hata ayıklama\" çubuğu gösterebilir (yeni sürümlerde görünmüyor). Bu Chrome'un bildirimidir; izin yalnızca kart görüntüsü almak için kullanılır."
   },
   "hazirGruplar": {
     "message": "Hazır Gruplar"
@@ -2572,5 +2536,29 @@
   },
   "alanDosyadaYok": {
     "message": "Bu dosyada çalışma alanı yok"
+  },
+  "koseDaire": {
+    "message": "Daire"
+  },
+  "kartSekli": {
+    "message": "Kart Şekli"
+  },
+  "sekilKare": {
+    "message": "Köşeli"
+  },
+  "sekilYuvarlak": {
+    "message": "Yuvarlak köşe"
+  },
+  "yerlesimBolum": {
+    "message": "Yerleşim"
+  },
+  "logoGorselBolum": {
+    "message": "Logo ve Görsel"
+  },
+  "klasorlerBolum": {
+    "message": "Klasörler"
+  },
+  "gizliKipBilgi": {
+    "message": "Bazı Chrome sürümleri yakalarken üstte kısa süre \"hata ayıklama\" çubuğu gösterebilir (yeni sürümlerde görünmüyor). Bu Chrome'un bildirimidir; izin yalnızca kart görüntüsü almak için kullanılır."
   }
 }

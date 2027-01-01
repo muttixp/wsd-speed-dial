@@ -282,9 +282,9 @@ bölümleri açar. Her bölüm açılır alt bölümlerden oluşur:
 
 | Bölüm | Alt bölümler |
 |---|---|
-| Görünüm | Tema · Arka Plan · Grup Menüsü · Yazı ve Panel · Efektler |
-| Ana Sayfa | Davranış · Arama Çubuğu · Ana Sayfa Kurulumu |
-| Kartlar | Davranış · Boyut ve Yerleşim · Başlık · Renk ve Çerçeve |
+| Görünüm | Tema · Arka Plan · Renklendirme · Grup Menüsü · Yazı ve Efektler |
+| Ana Sayfa | Ana Sayfa Düzeni · Davranış · Arama Çubuğu · Ana Sayfa Kurulumu |
+| Kartlar | Kart Şekli · Boyut · Yerleşim · Logo ve Görsel · Klasörler · Başlık · Renk ve Çerçeve · Davranış |
 | Görsel Yakalama | Yakalama · Gelişmiş · Görsel |
 | Yedekleme ve Aktarma | Yedek · Yedek Klasörü · İçe Aktar |
 | Sistem | Eklenti Simgesi · Sağ Tık Menüsü · Kısayollar · Bakım · Sıfırlama |

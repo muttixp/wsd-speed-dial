@@ -283,14 +283,36 @@ export async function klasorZinciri(klasorId) {
  */
 export async function tumKlasorleriAl() {
     const gruplar = await gorunurGruplariAl();
+    // 1.7.5: Ana Sayfa en ustte, Ana Sayfa klasorleri (alt klasorleriyle)
+    // HEMEN ALTINDA; sonra ayrac ve gruplar. Eskiden Ana Sayfa klasorleri
+    // olusturulma sirasiyla listenin sonuna dusuyordu.
+    // Ana Sayfa gizliyse isaret anlamsiz: o klasorler serittte, grup gibi.
+    const kokG = gruplar.find(g => g.kokMu);
+    const ana = kokG ? await anaKlasorIdleri() : new Set();
     const cikti = [];
-    for (const g of gruplar) {
-        cikti.push({ id: g.id, baslik: g.baslik, yol: g.baslik, derinlik: 0, kokMu: !!g.kokMu, ustId: null });
-        if (g.kokMu) continue;
+    const altlar = async (g, ustYol, taban) => {
         for (const k of (await klasorIcerigi(g.id)).klasorler) {
-            cikti.push({ id: k.id, baslik: k.baslik, yol: [g.baslik, ...k.yol].join(' › '),
-                         derinlik: k.yol.length, ustId: k.parentId });
+            cikti.push({ id: k.id, baslik: k.baslik, yol: [...ustYol, g.baslik, ...k.yol].join(' › '),
+                         derinlik: taban + k.yol.length, ustId: k.parentId });
         }
+    };
+    if (kokG) {
+        cikti.push({ id: kokG.id, baslik: kokG.baslik, yol: kokG.baslik, derinlik: 0, kokMu: true, ustId: null });
+        for (const g of gruplar) {
+            if (g.kokMu || !ana.has(g.id)) continue;
+            cikti.push({ id: g.id, baslik: g.baslik, yol: [kokG.baslik, g.baslik].join(' › '),
+                         derinlik: 1, ustId: kokG.id, anaKlasor: true });
+            await altlar(g, [kokG.baslik], 1);
+        }
+    }
+    let ilk = true;
+    for (const g of gruplar) {
+        if (g.kokMu || ana.has(g.id)) continue;
+        // ayrac: Ana Sayfa blogundan sonraki ilk grup
+        cikti.push({ id: g.id, baslik: g.baslik, yol: g.baslik, derinlik: 0, ustId: null,
+                     ayrac: ilk && cikti.length > 0 });
+        ilk = false;
+        await altlar(g, [], 0);
     }
     return cikti;
 }

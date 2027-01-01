@@ -29,9 +29,6 @@
   "aktifGrupRengi": {
     "message": "Color del grupo activo"
   },
-  "aktifGrupSaydamligi": {
-    "message": "Opacidad del grupo activo"
-  },
   "anaSayfaGrubunuGoster": {
     "message": "Grupo Inicio"
   },
@@ -257,9 +254,6 @@
   "resmiIndir": {
     "message": "Descargar imagen"
   },
-  "sekmeZeminSaydamligi": {
-    "message": "Opacidad del fondo"
-  },
   "sil": {
     "message": "Eliminar"
   },
@@ -268,9 +262,6 @@
   },
   "siralamakIcinTutamactanSurukleyin": {
     "message": "Arrastra el asa para reordenar."
-  },
-  "sonGrubuHatirla": {
-    "message": "Recordar último grupo"
   },
   "sonaKaydir": {
     "message": "Desplazar al final"
@@ -307,9 +298,6 @@
   },
   "yedekYukleniyor": {
     "message": "Cargando copia"
-  },
-  "yedektenYukle": {
-    "message": "Restaurar copia"
   },
   "yeniGrup": {
     "message": "Nuevo grupo"
@@ -1148,9 +1136,6 @@
   "yedekTanindi": {
     "message": "✓ Reconocido: $1 · $2 grupos · $3 mosaicos"
   },
-  "htmlDosyasindanIctar": {
-    "message": "Importar desde archivo HTML"
-  },
   "yerImleriniIceAktar": {
     "message": "Importar marcadores"
   },
@@ -1290,19 +1275,13 @@
     "message": "$1 grupos nuevos"
   },
   "yaziVePanel": {
-    "message": "Texto y panel"
+    "message": "Texto y efectos"
   },
   "davranis": {
     "message": "Comportamiento"
   },
-  "boyutVeYerlesim": {
-    "message": "Tamaño y disposición"
-  },
   "renkVeCerceve": {
     "message": "Color y borde"
-  },
-  "gorunumAlt": {
-    "message": "Apariencia"
   },
   "yakalamaYontemi": {
     "message": "Captura"
@@ -1390,9 +1369,6 @@
   },
   "mYeniGrup": {
     "message": "Nuevo grupo…"
-  },
-  "mYinelenenKartlar": {
-    "message": "Mosaicos duplicados"
   },
   "mCopKutusu": {
     "message": "Papelera"
@@ -1634,9 +1610,6 @@
   "sekmeleriKaydetBaslik": {
     "message": "Guardar pestañas abiertas como grupo"
   },
-  "sekmeleriKaydetMetin": {
-    "message": "Las pestañas de esta ventana se añadirán a un grupo nuevo como mosaicos. Desmarca las que no quieras."
-  },
   "nSekmeKaydedildi": {
     "message": "$1 pestañas guardadas en un grupo nuevo"
   },
@@ -1660,9 +1633,6 @@
   },
   "alanAc": {
     "message": "Abrir"
-  },
-  "yenidenAdlandir": {
-    "message": "Renombrar"
   },
   "grubaDonustur": {
     "message": "Convertir en grupo"
@@ -1786,9 +1756,6 @@
   },
   "ekrandanSec": {
     "message": "Elegir un color de la pantalla"
-  },
-  "arayuzAlt": {
-    "message": "Efectos"
   },
   "renkliSimgeler": {
     "message": "Iconos en color"
@@ -1948,9 +1915,6 @@
   },
   "kucukPencere": {
     "message": "Ventana pequeña en la esquina"
-  },
-  "gizliKipBilgi": {
-    "message": "Algunas versiones de Chrome pueden mostrar brevemente arriba una barra de «depuración» al capturar (las versiones recientes no). Es un aviso de Chrome; el permiso solo se usa para capturar las imágenes de los mosaicos."
   },
   "hazirGruplar": {
     "message": "Grupos predefinidos"
@@ -2572,5 +2536,29 @@
   },
   "alanDosyadaYok": {
     "message": "Este archivo no tiene espacios de trabajo"
+  },
+  "koseDaire": {
+    "message": "Círculo"
+  },
+  "kartSekli": {
+    "message": "Forma de los mosaicos"
+  },
+  "sekilKare": {
+    "message": "Recto"
+  },
+  "sekilYuvarlak": {
+    "message": "Redondeado"
+  },
+  "yerlesimBolum": {
+    "message": "Disposición"
+  },
+  "logoGorselBolum": {
+    "message": "Logos e imágenes"
+  },
+  "klasorlerBolum": {
+    "message": "Carpetas"
+  },
+  "gizliKipBilgi": {
+    "message": "Algunas versiones de Chrome pueden mostrar brevemente arriba una barra de «depuración» al capturar (las versiones recientes no). Es un aviso de Chrome; el permiso solo se usa para capturar las imágenes de los mosaicos."
   }
 }

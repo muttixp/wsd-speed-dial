@@ -616,6 +616,12 @@ async function grupListesiniDoldur(seciliId) {
         ? istenen
         : (gruplar[0]?.id || aktifGrup());
     for (const g of gruplar) {
+        if (g.ayrac) {                               // Ana Sayfa blogu / gruplar (1.7.5)
+            const a = document.createElement('option');
+            a.disabled = true;
+            a.textContent = '\u2500'.repeat(12);
+            sec.appendChild(a);
+        }
         const o = document.createElement('option');
         o.value = g.id;
         o.textContent = (g.derinlik ? '\u00a0\u00a0'.repeat(g.derinlik) : '') + g.yol;
@@ -1179,6 +1185,13 @@ async function tasiListesiniDoldur(haric, { kokEtiketi = null, kokHer = null, an
 
     let secilebilir = 0;
     for (const k of klasorler) {
+        // Ana Sayfa blogu ile gruplar arasinda ayrac (1.7.5); pasif: tiklanmaz, aranmaz
+        if (k.ayrac) {
+            const a = document.createElement('li');
+            a.className = 'tasiAyrac pasif';
+            a.setAttribute('role', 'separator');
+            liste.appendChild(a);
+        }
         const li = document.createElement('li');
         li.dataset.id = k.id;
         if (k.ustId) li.dataset.ust = k.ustId;
@@ -1219,8 +1232,14 @@ async function tasiListesiniDoldur(haric, { kokEtiketi = null, kokHer = null, an
         li.append(ok, ad);
         if (haricMi(id)) li.classList.add('pasif');
         else secilebilir++;
+        // Ana Sayfa blogunun sonunda (1.7.5: Ana Sayfa klasorleri artik
+        // Ana Sayfa'nin altinda listeleniyor), yani ayractan hemen once
+        const ayrac = liste.querySelector('.tasiAyrac');
         const kokLi = liste.querySelector(`li[data-id="${kokHer}"]`);
-        if (kokLi) kokLi.after(li); else liste.prepend(li);
+        if (ayrac) ayrac.before(li);
+        else if (kokLi && kokLi === liste.lastElementChild) kokLi.after(li);
+        else if (kokLi && !liste.querySelector(`li[data-ust]`)) kokLi.after(li);
+        else liste.appendChild(li);
     }
     tasiGorunurlugu();
 
